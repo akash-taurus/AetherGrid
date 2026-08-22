@@ -113,15 +113,39 @@ flowchart TB
 
 ---
 
-## 🎨 Apple Liquid Glass UI
+## 🎨 Apple Liquid Glass UI & Live Animations
 
-AetherGrid features a custom-designed **Apple Liquid Glass** design system:
+AetherGrid combines a custom-designed **Apple Liquid Glass** design system with physics-driven live simulation animations:
 
-* **28px Deep Optic Refraction:** `backdrop-filter: blur(28px) saturate(190%) contrast(105%)`.
-* **Specular Edge Highlights:** Top white reflection highlights (`border-top: 1.5px solid rgba(255, 255, 255, 0.95)`).
-* **Prismatic Caustic Dispersion:** Multi-layered indigo and magenta ambient drop shadows.
-* **Instant Tactile Physics:** Hardware-accelerated transitions with 30ms–75ms active click compression (`scale(0.95)`).
-* **High-Contrast Dark Mode:** Solid contrast typography (`#f4f4f5` text on `#09090b` obsidian background) for maximum legibility.
+```
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 🌟 LIVE ANIMATION SUITE                                                                     │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 1. Real-Time Radial Feeder Electron Flow:                                                   │
+│    • 🟡 Amber Gold Stream: Solar generation & rooftop surplus feed-in                       │
+│    • 🟢 Emerald Flow: Cleared peer-to-peer neighborhood power transfers                     │
+│    • 🔵 Cyan Stream: Substation import during evening peak hours                            │
+│    • ⚡ Dynamic Substation Beacon: Pulses automatically upon reverse power flow detection   │
+│                                                                                             │
+│ 2. Apple Liquid Glass Optic Refraction:                                                     │
+│    • 28px Deep Blur: `backdrop-filter: blur(28px) saturate(190%) contrast(105%)`           │
+│    • Specular Highlights: Polished top glass edge (`border-top: 1.5px solid white/95`)      │
+│    • Prismatic Caustic Shadows: Indigo and magenta ambient drop dispersion                  │
+│                                                                                             │
+│ 3. Instant Tactile Mechanical Responsiveness:                                               │
+│    • Hardware-accelerated GPU transforms (`will-change: transform`)                         │
+│    • 30ms–75ms active click compression (`scale(0.95)`) with instant brightness flash       │
+│    • 120ms snappy spring curves for fluid tab navigation and market toggles                 │
+│                                                                                             │
+│ 4. Continuous Match Settlement Burst:                                                       │
+│    • Live trades feed enters with dynamic slide-and-pulse animations on order execution     │
+│    • Groth16 zero-knowledge proof verification badges pulse with cryptographically verified  │
+│      on-chain confirmations                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+* **High-Contrast Dark Architecture:** Designed with solid contrast typography (`#f4f4f5` text on `#09090b` obsidian background) and square geometry (`rounded-sm` / `rounded-md`) to maximize information density without corner clipping.
+* **Interactive Guided Story Tour (<kbd>H</kbd>):** 6-chapter guided walkthrough explaining microgrid mechanics, AI auto-trading, double auctions, and zk-SNARKs using simple analogies and directional cues.
 
 ---
 

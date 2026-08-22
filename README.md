@@ -102,13 +102,13 @@ flowchart TB
         Tutorial["🎓 6-Chapter Interactive Story Tour"]
     end
 
-    Microgrid -->|15-min Telemetry| CoreEngine
-    ACOPF -->|Voltage Constraints| Auction
-    AIAgent -->|Auto-Bids & Asks| Auction
-    Auction -->|Cleared Trades| ZKEngine
-    ZKEngine -->|Groth16 Proofs| Blockchain
-    Auction -->|Wheeling Tolls| DISCOM
-    CoreEngine -->|WebSocket Stream (ws://)| UI
+    Microgrid -->|"15-min Telemetry"| CoreEngine
+    ACOPF -->|"Voltage Constraints"| Auction
+    AIAgent -->|"Auto-Bids & Asks"| Auction
+    Auction -->|"Cleared Trades"| ZKEngine
+    ZKEngine -->|"Groth16 Proofs"| Blockchain
+    Auction -->|"Wheeling Tolls"| DISCOM
+    CoreEngine -->|"WebSocket Live Telemetry"| UI
 ```
 
 ---

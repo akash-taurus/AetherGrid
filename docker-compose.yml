@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  aethergrid-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aethergrid-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./backend/data:/app/data
+    restart: unless-stopped
+
+  aethergrid-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: aethergrid-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - aethergrid-backend
+    restart: unless-stopped

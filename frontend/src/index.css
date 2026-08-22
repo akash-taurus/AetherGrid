@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-base: #f7f7f8;
+    --bg-surface: #ffffff;
+    --bg-subtle: #eeeff1;
+    --border-base: #e2e4e8;
+    --border-hover: #cbced4;
+    --text-primary: #09090b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+    --accent-primary: #18181b;
+    --accent-hover: #27272a;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --bg-base: #09090b;
+    --bg-surface: #121215;
+    --bg-subtle: #1c1c20;
+    --border-base: #27272a;
+    --border-hover: #3f3f46;
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --accent-primary: #ffffff;
+    --accent-hover: #e4e4e7;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .dark body {
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+}
+
+/* Minimalist Monochrome Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: #71717a;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+/* Watermelon UI Animations */
+@keyframes border-beam {
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* LineWaves WebGL Background Canvas */
+.line-waves-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.line-waves-canvas {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* Apple Liquid Glass Container Styles */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(28px) saturate(190%) contrast(105%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%) contrast(105%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 20px 50px -10px rgba(0, 0, 0, 0.09),
+    0 0 25px 2px rgba(255, 255, 255, 0.7) inset,
+    0 8px 32px -4px rgba(99, 102, 241, 0.12),
+    0 2px 10px 0 rgba(236, 72, 153, 0.08);
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.12s ease, border-color 0.12s ease;
+  will-change: transform;
+}
+
+.dark .liquid-glass {
+  background: rgba(18, 18, 23, 0.65);
+  backdrop-filter: blur(28px) saturate(190%) contrast(115%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%) contrast(115%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.65);
+  box-shadow: 
+    0 24px 60px -12px rgba(0, 0, 0, 0.65),
+    0 0 25px 2px rgba(255, 255, 255, 0.12) inset,
+    0 8px 36px -4px rgba(99, 102, 241, 0.22),
+    0 2px 16px 0 rgba(236, 72, 153, 0.15);
+}
+
+/* Liquid Glass Pill Button Styles with Ultra-Fast Click Physics */
+.liquid-glass-pill {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.04), 
+    0 0 12px rgba(255, 255, 255, 0.5) inset;
+  transition: transform 0.09s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.09s ease, background-color 0.09s ease, border-color 0.09s ease, filter 0.05s ease;
+  will-change: transform;
+}
+
+.liquid-glass-pill:hover {
+  transform: translateY(-1px) scale(1.02);
+  filter: brightness(1.06);
+}
+
+.liquid-glass-pill:active {
+  transform: translateY(1px) scale(0.95) !important;
+  filter: brightness(1.15) !important;
+  transition-duration: 0.04s !important;
+}
+
+.dark .liquid-glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.35), 
+    0 0 12px rgba(255, 255, 255, 0.08) inset;
+}
+
+/* Crisp Architectural Square Card with Snappy Transitions */
+.bouncy-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-base);
+  border-radius: 0.25rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+  will-change: transform;
+}
+
+.bouncy-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.16);
+}
+
+.bouncy-card:active {
+  transform: translateY(0) scale(0.99);
+  transition-duration: 0.05s;
+}
+
+/* Crisp Architectural Square Button with Instant Tactile Feedback */
+.bouncy-button {
+  border-radius: 0.25rem;
+  transition: transform 0.08s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease, filter 0.05s ease;
+  will-change: transform;
+  user-select: none;
+}
+
+.bouncy-button:hover {
+  transform: translateY(-1.5px) scale(1.01);
+  box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.25);
+  filter: brightness(1.05);
+}
+
+.bouncy-button:active {
+  transform: translateY(1px) scale(0.95) !important;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2) !important;
+  filter: brightness(1.15) !important;
+  transition-duration: 0.03s !important;
+}

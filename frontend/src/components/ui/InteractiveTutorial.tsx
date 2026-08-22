@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ArrowRight, 
   ArrowLeft, 
@@ -143,6 +143,14 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({
   onSwitchMode,
 }) => {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+
+  // Always reset to Step 1 whenever tutorial is opened
+  useEffect(() => {
+    if (isOpen) {
+      setCurrentStepIndex(0);
+      onSwitchMode(tutorialSteps[0].targetMode);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 

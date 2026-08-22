@@ -1,5 +1,5 @@
 import React from 'react';
-import type { SimulationState } from '../types';
+import type { SimulationState, ViewMode } from '../types';
 import { 
   ArrowRight,
   User,
@@ -14,10 +14,11 @@ import { SpotlightCard } from './ui/SpotlightCard';
 import { TactileButton } from './ui/TactileButton';
 import { BorderBeam } from './ui/BorderBeam';
 import { SimulationController } from './ui/SimulationController';
+import { InteractiveArchitectureDiagram } from './ui/InteractiveArchitectureDiagram';
 
 interface OverviewDashboardProps {
   state: SimulationState;
-  onSwitchMode: (mode: 'prosumer' | 'operator') => void;
+  onSwitchMode: (mode: ViewMode) => void;
   onSelectNode: (nodeId: string) => void;
   onOpenTutorial?: () => void;
 }
@@ -136,7 +137,13 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         </SpotlightCard>
       </div>
 
-      {/* 4. Minimalist Live State Strip */}
+      {/* 4. Interactive System Architecture Explorer */}
+      <InteractiveArchitectureDiagram
+        state={state}
+        onSwitchMode={onSwitchMode}
+      />
+
+      {/* 5. Minimalist Live State Strip */}
       <div className="pt-6 border-t border-stone-200/80 dark:border-stone-800">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm sm:text-base">
           <div className="space-y-1">

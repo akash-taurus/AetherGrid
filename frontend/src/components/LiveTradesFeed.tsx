@@ -189,9 +189,9 @@ export const LiveTradesFeed: React.FC<LiveTradesFeedProps> = ({
             return (
               <div
                 key={trade.id}
-                className={`p-3.5 rounded-sm border transition-colors ${
+                className={`p-3.5 rounded-sm border transition-all duration-150 animate-in fade-in slide-in-from-top-1 ${
                   isParticipant
-                    ? 'bg-stone-100 dark:bg-[#202024] border-stone-400 dark:border-stone-600'
+                    ? 'bg-stone-100 dark:bg-[#202024] border-stone-400 dark:border-stone-600 shadow-xs'
                     : 'bg-stone-50/70 dark:bg-[#18181b] border-stone-200 dark:border-stone-800'
                 }`}
               >
@@ -207,7 +207,7 @@ export const LiveTradesFeed: React.FC<LiveTradesFeedProps> = ({
                       </span>
                     )}
                   </div>
-                  <span className="font-black text-stone-900 dark:text-white text-sm sm:text-base">
+                  <span className="font-bold text-stone-900 dark:text-white text-xs sm:text-sm">
                     {trade.quantity_kwh.toFixed(1)} kWh @ ₹{trade.clearing_price_inr_per_kwh.toFixed(2)}
                   </span>
                 </div>

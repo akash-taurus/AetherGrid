@@ -20,6 +20,7 @@ import { WarmGlowBadge } from './ui/WarmGlowBadge';
 import { TactileButton } from './ui/TactileButton';
 import { LiquidWaveFill } from './ui/LiquidWaveFill';
 import { WatermelonTabs } from './ui/WatermelonTabs';
+import { AnimatedPowerGridFlow } from './ui/AnimatedPowerGridFlow';
 
 interface GridTopologyVisualizerProps {
   nodes: NodeState[];
@@ -122,6 +123,14 @@ export const GridTopologyVisualizer: React.FC<GridTopologyVisualizerProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Animated Live Radial Feeder Power Flow Visualizer */}
+      <AnimatedPowerGridFlow
+        nodes={nodes}
+        gridMetrics={gridMetrics}
+        selectedNodeId={selectedNodeId}
+        onSelectNode={onSelectNode}
+      />
 
       {/* Branch Selector Animated Tabs */}
       <div className="border-b border-stone-200 dark:border-stone-800 pb-3">

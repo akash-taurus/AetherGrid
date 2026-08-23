@@ -5,7 +5,8 @@ import {
   Search, 
   LayoutDashboard, 
   User, 
-  ShieldCheck 
+  ShieldCheck,
+  Sparkles
 } from 'lucide-react';
 import { CommandPalette } from './ui/CommandPalette';
 import { WatermelonTabs } from './ui/WatermelonTabs';
@@ -80,6 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 { id: 'overview', label: 'Overview', icon: <LayoutDashboard className="w-3.5 h-3.5" /> },
                 { id: 'prosumer', label: 'Prosumer', icon: <User className="w-3.5 h-3.5" /> },
                 { id: 'operator', label: 'DISCOM', icon: <ShieldCheck className="w-3.5 h-3.5" /> },
+                { id: 'purpose', label: 'Why AetherGrid?', icon: <Sparkles className="w-3.5 h-3.5" /> },
               ]}
               activeTab={currentMode}
               onChange={(id) => onModeChange(id as ViewMode)}

@@ -2,7 +2,7 @@ export type NodeType = 'prosumer' | 'consumer' | 'commercial' | 'ev_charger' | '
 export type WeatherCondition = 'sunny' | 'partly_cloudy' | 'overcast' | 'rainy';
 export type OrderType = 'bid' | 'ask';
 export type OrderStatus = 'open' | 'partially_filled' | 'filled' | 'cancelled' | 'rejected_grid_constraint';
-export type ViewMode = 'overview' | 'prosumer' | 'operator';
+export type ViewMode = 'overview' | 'prosumer' | 'operator' | 'purpose';
 
 export interface NodeState {
   id: string;

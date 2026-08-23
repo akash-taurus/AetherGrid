@@ -1,7 +1,15 @@
 import type { SimulationState, WeatherCondition, OrderType } from '../types';
 
-const API_BASE = 'http://localhost:8000/api/v1';
-const WS_URL = 'ws://localhost:8000/ws/live-stream';
+const envApi = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+const envWs = (import.meta.env.VITE_WS_URL as string | undefined)?.trim();
+
+export const API_ROOT = envApi ? envApi.replace(/\/+$/, '') : 'http://localhost:8000';
+export const API_BASE = `${API_ROOT}/api/v1`;
+export const WS_URL = envWs
+  ? envWs
+  : (envApi
+      ? `${envApi.replace(/^http/, 'ws').replace(/\/+$/, '')}/ws/live-stream`
+      : 'ws://localhost:8000/ws/live-stream');
 
 export class SimulationClient {
   private ws: WebSocket | null = null;

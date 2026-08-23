@@ -16,7 +16,7 @@ import {
   Database
 } from 'lucide-react';
 import { TactileButton } from './TactileButton';
-import { simClient } from '../../services/api';
+import { simClient, API_BASE } from '../../services/api';
 
 interface ArchitectureNode {
   id: string;
@@ -114,7 +114,7 @@ const architectureNodes: ArchitectureNode[] = [
       label: 'Run 1-Click MILP Clear',
       action: async () => {
         try {
-          await fetch('http://localhost:8000/api/v1/market/clear-social-welfare', { method: 'POST' });
+          await fetch(`${API_BASE}/market/clear-social-welfare`, { method: 'POST' });
         } catch {
           // Ignored
         }

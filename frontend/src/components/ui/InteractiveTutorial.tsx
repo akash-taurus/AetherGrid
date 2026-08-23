@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import type { ViewMode } from '../../types';
 import { TactileButton } from './TactileButton';
-import { simClient } from '../../services/api';
+import { simClient, API_BASE } from '../../services/api';
 
 export interface TutorialStep {
   stepNumber: number;
@@ -97,7 +97,7 @@ const tutorialSteps: TutorialStep[] = [
     actionHint: 'Observe the Order Book Depth list on the right to see bids and asks match live as time advances.',
     quickActionLabel: 'Trigger Instant Market Match',
     quickAction: () => {
-      fetch('http://localhost:8000/api/v1/market/clear-social-welfare', { method: 'POST' }).catch(() => {});
+      fetch(`${API_BASE}/market/clear-social-welfare`, { method: 'POST' }).catch(() => {});
     },
     icon: <Layers className="w-5 h-5" />,
   },

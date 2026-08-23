@@ -14,6 +14,7 @@ import { WarmGlowBadge } from './ui/WarmGlowBadge';
 import { TactileButton } from './ui/TactileButton';
 import { LiquidWaveFill } from './ui/LiquidWaveFill';
 import { NumberTicker } from './ui/NumberTicker';
+import { API_ROOT } from '../services/api';
 
 interface DiscomCommandCenterProps {
   metrics: GridMetrics;
@@ -43,7 +44,7 @@ export const DiscomCommandCenter: React.FC<DiscomCommandCenterProps> = ({ metric
   });
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/grid/three-phase')
+    fetch(`${API_ROOT}/api/grid/three-phase`)
       .then((res) => res.json())
       .then((data) => {
         if (data.pvur_percent !== undefined) {

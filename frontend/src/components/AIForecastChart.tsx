@@ -13,6 +13,7 @@ import { Sparkles, Satellite } from 'lucide-react';
 import { WarmGlowBadge } from './ui/WarmGlowBadge';
 import { WatermelonTabs } from './ui/WatermelonTabs';
 import { useTheme } from '../context/ThemeContext';
+import { API_BASE } from '../services/api';
 
 interface ForecastDataPoint {
   hour: number;
@@ -49,7 +50,7 @@ export const AIForecastChart: React.FC<AIForecastChartProps> = ({
   const [dataSource, setDataSource] = useState<string>('Solcast Satellite');
 
   useEffect(() => {
-    fetch(`http://localhost:8000/api/v1/telemetry/forecast-24h?node_id=${nodeId}`)
+    fetch(`${API_BASE}/telemetry/forecast-24h?node_id=${nodeId}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.solar_forecast && data.demand_forecast) {

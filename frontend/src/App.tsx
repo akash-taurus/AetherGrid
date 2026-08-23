@@ -1,6 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import type { ViewMode, ToastMessage, SimulationState } from './types';
-import { simClient } from './services/api';
+import { simClient, API_BASE } from './services/api';
 import { Navbar } from './components/Navbar';
 import { LiveTradesFeed } from './components/LiveTradesFeed';
 import { 
@@ -32,6 +32,7 @@ const OrderBookDepth = lazy(() => import('./components/OrderBookDepth').then(m =
 const GridTopologyVisualizer = lazy(() => import('./components/GridTopologyVisualizer').then(m => ({ default: m.GridTopologyVisualizer })));
 const DiscomCommandCenter = lazy(() => import('./components/DiscomCommandCenter').then(m => ({ default: m.DiscomCommandCenter })));
 const BlockchainExplorer = lazy(() => import('./components/BlockchainExplorer').then(m => ({ default: m.BlockchainExplorer })));
+const PurposeMissionPage = lazy(() => import('./components/PurposeMissionPage').then(m => ({ default: m.PurposeMissionPage })));
 
 const AppInner: React.FC = () => {
   const [state, setState] = useState<SimulationState | null>(simClient.getState());
@@ -211,6 +212,13 @@ const AppInner: React.FC = () => {
                   </div>
                 </div>
               )}
+
+              {/* VIEW 4: PURPOSE & MISSION PAGE */}
+              {currentMode === 'purpose' && (
+                <div className="space-y-8 animate-in fade-in duration-200">
+                  <PurposeMissionPage onSwitchMode={setCurrentMode} />
+                </div>
+              )}
             </Suspense>
           </main>
         </div>
@@ -241,6 +249,13 @@ const AppInner: React.FC = () => {
                 action: () => setCurrentMode('operator'),
               },
               {
+                icon: <Sparkles className="w-5 h-5" />,
+                label: 'Why AetherGrid?',
+                labelHasKeyword: ['W'],
+                isActive: currentMode === 'purpose',
+                action: () => setCurrentMode('purpose'),
+              },
+              {
                 icon: state.is_running ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 fill-current" />,
                 label: state.is_running ? 'Pause (Space)' : 'Play (Space)',
                 labelHasKeyword: [' '],
@@ -268,7 +283,7 @@ const AppInner: React.FC = () => {
                 labelHasKeyword: ['M'],
                 action: async () => {
                   try {
-                    await fetch('http://localhost:8000/api/v1/market/clear-social-welfare', { method: 'POST' });
+                    await fetch(`${API_BASE}/market/clear-social-welfare`, { method: 'POST' });
                     addToast('MILP Optimization', 'Continuous double auction cleared successfully', 'trade');
                   } catch {
                     addToast('MILP Optimization', 'Auction completed', 'info');

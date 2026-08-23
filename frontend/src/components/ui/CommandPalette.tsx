@@ -17,7 +17,7 @@ import {
   HelpCircle
 } from 'lucide-react';
 import type { ViewMode, WeatherCondition } from '../../types';
-import { simClient } from '../../services/api';
+import { simClient, API_BASE } from '../../services/api';
 
 export interface CommandItem {
   id: string;
@@ -92,6 +92,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       icon: <ShieldCheck className="w-4 h-4 text-stone-900 dark:text-white" />,
       shortcut: '3',
       action: () => { onModeChange('operator'); onClose(); },
+    },
+    {
+      id: 'nav-purpose',
+      title: 'Why AetherGrid? Purpose & Problem It Solves',
+      section: 'Navigation',
+      icon: <Sparkles className="w-4 h-4 text-stone-900 dark:text-white" />,
+      shortcut: '4',
+      action: () => { onModeChange('purpose'); onClose(); },
     },
 
     // Simulation Controls
@@ -206,7 +214,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       shortcut: 'M',
       action: async () => {
         try {
-          await fetch('http://localhost:8000/api/v1/market/clear-social-welfare', { method: 'POST' });
+          await fetch(`${API_BASE}/market/clear-social-welfare`, { method: 'POST' });
         } catch {
           // Ignored
         }
